@@ -3697,11 +3697,25 @@ class Week(ComparableObject):
         return self.team_scores_sorted[0]['team']
 
     @fully_cached_property
+    def blangums_score(self):
+        if self.week > regular_season_weeks(self.year) or not self.games:
+            return None
+
+        return self.team_scores_sorted[0]['score']
+
+    @fully_cached_property
     def slapped_heartbeat(self):
         if self.week > regular_season_weeks(self.year) or not self.games:
             return None
 
         return self.team_scores_sorted[-1]['team']
+
+    @fully_cached_property
+    def slapped_heartbeat_score(self):
+        if self.week > regular_season_weeks(self.year) or not self.games:
+            return None
+
+        return self.team_scores_sorted[-1]['score']
 
     @fully_cached_property
     def subheadings(self):

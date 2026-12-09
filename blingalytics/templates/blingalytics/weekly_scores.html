@@ -11,9 +11,13 @@
     <tr>
       <th>Year</th>
       <th>Week</th>
-      <th>Score</th>
+      <th>Average</th>
       <th>Margin</th>
       <th>Excitement</th>
+      <th>Blangums</th>
+      <th title="Weekly high score">Score</th>
+      <th>Slapped Heartbeat</th>
+      <th title="Weekly low score">Score</th>
     </tr>
     {% for week in weeks %}
       <tr>
@@ -22,6 +26,10 @@
         <td>{{ week.average_score|floatformat:2 }}</td>
         <td>{{ week.average_margin|floatformat:2 }}</td>
         <td sorttable_customkey="{{ week.excitement }}">{{ week.excitement|floatformat:2 }}</td>
+        <td style="text-align:left"><a href="{% url 'blingaleague.team_season' week.blangums.id week.year %}">{{ week.blangums }}</a></td>
+        <td>{{ week.blangums_score|floatformat:2 }}</td>
+        <td style="text-align:left"><a href="{% url 'blingaleague.team_season' week.slapped_heartbeat.id week.year %}">{{ week.slapped_heartbeat }}</a></td>
+        <td>{{ week.slapped_heartbeat_score|floatformat:2 }}</td>
       </tr>
     {% endfor %}
   </table>
